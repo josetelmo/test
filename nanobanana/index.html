@@ -3,6 +3,8 @@
 <head>
 
 	<title>Nano Banana Pro: O Guia Visual - Prof. José Telmo</title>
+  <meta name="description" content="Guia visual de prompts para Nano Banana Pro. Explore fotorrealismo, texto em imagens e fusão de conceitos com exemplos comentados pelo professor José Telmo.">
+  <link rel="canonical" href="https://aprendacomjosetelmo.com.br/nanobanana/">
 	<link rel="icon" href="https://twemoji.maxcdn.com/v/latest/svg/1f34c.svg" type="image/svg+xml">
 	<!-- O código 1f34c é o código Unicode do emoji de banana -->
 	<meta charset="UTF-8">
@@ -15,8 +17,8 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Nano Banana Pro: Guia Visual Completo por Prof. José Telmo" />
-<meta property="og:description" content="Descubra o Nano Banana Pro, um experimento interativo que demonstra conceitos visuais de forma clara e envolvente. Uma iniciativa educacional do Prof. José Telmo." />
-<meta property="og:url" content="https://aprendacomjosetelmo.com.br/nanobanana/index.html" />
+<meta property="og:description" content="Guia visual de prompts para Nano Banana Pro. Explore fotorrealismo, texto em imagens e fusão de conceitos com exemplos comentados pelo professor José Telmo." />
+<meta property="og:url" content="https://aprendacomjosetelmo.com.br/nanobanana/" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://aprendacomjosetelmo.com.br/nanobanana/img/nanobanana-thumb.jpg" />
 <meta property="og:image:width" content="800" />
@@ -25,9 +27,9 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Nano Banana Pro: Guia Visual Completo por Prof. José Telmo" />
-<meta name="twitter:description" content="Descubra o Nano Banana Pro, um experimento interativo que demonstra conceitos visuais de forma clara e envolvente. Uma iniciativa educacional do Prof. José Telmo." />
+<meta name="twitter:description" content="Guia visual de prompts para Nano Banana Pro. Explore fotorrealismo, texto em imagens e fusão de conceitos com exemplos comentados pelo professor José Telmo." />
 <meta name="twitter:image" content="https://aprendacomjosetelmo.com.br/nanobanana/img/nanobanana-thumb.jpg" />
-<meta name="twitter:url" content="https://aprendacomjosetelmo.com.br/nanobanana/index.html" />
+<meta name="twitter:url" content="https://aprendacomjosetelmo.com.br/nanobanana/" />
 
 
 	
@@ -503,13 +505,6 @@ p, li {
                 navigate(-1);
             }
         });
-
-        // Image Fallback
-        function imgError(image, fallbackText) {
-            image.onerror = null;
-            image.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackText)}?width=800&height=600&nologo=true`;
-            return true;
-        }
     </script>
 </head>
 <body>
@@ -555,9 +550,7 @@ p, li {
                     <img src="https://image.pollinations.ai/prompt/surreal%20explosion%20of%20colorful%20ideas%20abstract%20art%20high%20quality?width=800&height=600&nologo=true" alt="Arte Surrealista">
                 </div>
                 <div class="collage-item">
-                    <img src="http://googleusercontent.com/image_generation_content/12" 
-                         onerror="imgError(this, 'motorcycle entirely made of sharks hammerhead wheels photorealistic')"
-                         alt="Mota Tubarão">
+                    <img src="/nanobanana/img/moto-tubarao.png" alt="Motocicleta formada por tubarões">
                 </div>
                 <div class="collage-item">
                     <img src="https://image.pollinations.ai/prompt/technical%20vector%20blueprint%20diagram%20of%20V8%20engine%20parts%20exploded%20view?width=800&height=600&nologo=true" alt="Diagrama Técnico">
@@ -645,10 +638,8 @@ p, li {
             </div>
             <div class="image-column">
                 <div class="img-frame">
-                    <img src="http://googleusercontent.com/image_generation_content/7" 
-                         onerror="imgError(this, 'grainy cctv footage night vision street view convenience store')"
-                         alt="CCTV Footage">
-                    <div class="caption">Figura 1.1: Vigilância de rua (ponto de vista elevado)</div>
+                    <img src="/nanobanana/img/vigilancia.webp" alt="Cena de rua com aparência de gravação de câmera de segurança">
+                    <div class="caption">Figura 1.1: Estética de câmera de segurança · <a href="https://github.com/Muset-AI/awesome-nano-banana-pro#cases-3">Imagem de vladislavkochergin01</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
                 </div>
             </div>
         </div>
@@ -679,10 +670,8 @@ p, li {
             </div>
             <div class="image-column">
                 <div class="img-frame">
-                    <img src="http://googleusercontent.com/image_generation_content/9" 
-                         onerror="imgError(this, 'TV screen showing news broadcast headline ELECTION RESULTS photorealistic')"
-                         alt="Interface TV News">
-                    <div class="caption">Figura 1.2: Integração de texto (Cuidado com Desinformação)</div>
+                    <img src="/nanobanana/img/telejornal.webp" alt="Simulação de um telejornal com resultados eleitorais fictícios">
+                    <div class="caption">Figura 1.2: Telejornal fictício gerado por IA · <a href="https://github.com/Muset-AI/awesome-nano-banana-pro#cases-4">Imagem de vladislavkochergin01</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
                 </div>
             </div>
         </div>
@@ -825,10 +814,8 @@ p, li {
             </div>
             <div class="image-column">
                 <div class="img-frame">
-                    <img src="http://googleusercontent.com/image_generation_content/12" 
-                         onerror="imgError(this, 'motorcycle entirely made of sharks hammerhead wheels photorealistic')"
-                         alt="Mota Tubarão">
-                    <div class="caption">Figura 3.1: Exemplo de fusão orgânica e mecânica</div>
+                    <img src="/nanobanana/img/moto-tubarao.png" alt="Motocicleta formada por tubarões">
+                    <div class="caption">Figura 3.1: Fusão orgânica e mecânica · <a href="https://github.com/Muset-AI/awesome-nano-banana-pro#cases-6">Imagem de vladislavkochergin01</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</div>
                 </div>
             </div>
         </div>
@@ -897,6 +884,7 @@ p, li {
         </div>
         
         <div class="thank-you-links">
+            <a class="thank-you-btn" href="/#materiais">Materiais de José Telmo</a>
             <a href="https://linkedin.com/in/josetelmo" target="_blank" class="thank-you-btn">
                 <i class="fa-solid fa-user-tie"></i> Prof. José Telmo
             </a>

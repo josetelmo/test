@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz de E-commerce</title>
+  <meta name="description" content="Teste seus conhecimentos de e-commerce em cinco perguntas sobre checkout, carrinho, frete, análise de vendas e marketplaces.">
+  <link rel="canonical" href="https://aprendacomjosetelmo.com.br/quiz.html">
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -38,95 +40,84 @@
   </style>
 </head>
 <body>
-  <div class="quiz-container">
+  <main class="quiz-container">
     <h1>Quiz de E-commerce</h1>
-    <div id="quiz"></div>
-    <div id="result" class="result"></div>
-  </div>
+    <p>São cinco perguntas sobre compras e vendas online. Com a atividade interativa, escolha uma alternativa por pergunta e confira sua pontuação ao final.</p>
+      <section class="question" data-answer="0">
+        <h2 tabindex="-1">O que significa &quot;checkout&quot; em um site de e-commerce?</h2>
+        <ul class="options">
+          <li>Página de pagamento e finalização de compra</li>
+          <li>Página de catálogo de produtos</li>
+          <li>Ferramenta para suporte ao cliente</li>
+          <li>Sistema de marketing por e-mail</li>
+        </ul>
+      </section>
+      <section class="question" data-answer="0">
+        <h2 tabindex="-1">Qual é a principal vantagem do carrinho de compras virtual?</h2>
+        <ul class="options">
+          <li>Permitir adicionar produtos e finalizar a compra depois</li>
+          <li>Reduzir o preço dos itens selecionados</li>
+          <li>Oferecer frete gratuito automaticamente</li>
+          <li>Aumentar o número de parcelas do pagamento</li>
+        </ul>
+      </section>
+      <section class="question" data-answer="1">
+        <h2 tabindex="-1">O que é &#x27;frete&#x27; em e-commerce?</h2>
+        <ul class="options">
+          <li>Taxa de armazenamento dos produtos</li>
+          <li>Custo de envio dos produtos ao cliente</li>
+          <li>Imposto sobre vendas digitais</li>
+          <li>Desconto aplicado automaticamente</li>
+        </ul>
+      </section>
+      <section class="question" data-answer="0">
+        <h2 tabindex="-1">Qual ferramenta ajuda a acompanhar a performance de vendas em um site?</h2>
+        <ul class="options">
+          <li>Google Analytics</li>
+          <li>MS Paint</li>
+          <li>Windows Media Player</li>
+          <li>Bloco de Notas</li>
+        </ul>
+      </section>
+      <section class="question" data-answer="1">
+        <h2 tabindex="-1">O que significa &#x27;marketplace&#x27;?</h2>
+        <ul class="options">
+          <li>Loja que vende apenas um tipo de produto</li>
+          <li>Plataforma que reúne vários vendedores e produtos</li>
+          <li>Sistema de gerenciamento de estoque</li>
+          <li>Ferramenta de marketing de afiliados</li>
+        </ul>
+      </section>
+    <p id="result" class="result" tabindex="-1" role="status"></p>
+    <nav><a href="/#materiais">Materiais de José Telmo</a></nav>
+  </main>
   <script>
-    const quizData = [
-      {
-        question: "O que significa \"checkout\" em um site de e-commerce?",
-        options: [
-          "Página de pagamento e finalização de compra",
-          "Página de catálogo de produtos",
-          "Ferramenta para suporte ao cliente",
-          "Sistema de marketing por e-mail"
-        ],
-        answer: 0
-      },
-      {
-        question: "Qual é a principal vantagem do carrinho de compras virtual?",
-        options: [
-          "Permitir adicionar produtos e finalizar a compra depois",
-          "Reduzir o preço dos itens selecionados",
-          "Oferecer frete gratuito automaticamente",
-          "Aumentar o número de parcelas do pagamento"
-        ],
-        answer: 0
-      },
-      {
-        question: "O que é 'frete' em e-commerce?",
-        options: [
-          "Taxa de armazenamento dos produtos",
-          "Custo de envio dos produtos ao cliente",
-          "Imposto sobre vendas digitais",
-          "Desconto aplicado automaticamente"
-        ],
-        answer: 1
-      },
-      {
-        question: "Qual ferramenta ajuda a acompanhar a performance de vendas em um site?",
-        options: [
-          "Google Analytics",
-          "MS Paint",
-          "Windows Media Player",
-          "Bloco de Notas"
-        ],
-        answer: 0
-      },
-      {
-        question: "O que significa 'marketplace'?",
-        options: [
-          "Loja que vende apenas um tipo de produto",
-          "Plataforma que reúne vários vendedores e produtos",
-          "Sistema de gerenciamento de estoque",
-          "Ferramenta de marketing de afiliados"
-        ],
-        answer: 1
-      }
-    ];
-
-    let currentQuestion = 0;
+    const questions = Array.from(document.querySelectorAll('.question'));
+    const result = document.getElementById('result');
     let score = 0;
-    const quizEl = document.getElementById('quiz');
-    const resultEl = document.getElementById('result');
 
-    function showQuestion() {
-      if (currentQuestion >= quizData.length) {
-        quizEl.innerHTML = '';
-        resultEl.innerHTML = `Você acertou ${score} de ${quizData.length} questões!<br><a href="index.html">Voltar à página inicial</a>`;
-        return;
-      }
-      const q = quizData[currentQuestion];
-      const optionsHtml = q.options
-        .map((opt, index) => `<button class="option-btn" data-index="${index}">${opt}</button>`)
-        .join('');
-      quizEl.innerHTML = `<div class="question"><h2>${q.question}</h2></div><div class="options">${optionsHtml}</div>`;
-      document.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectAnswer(Number(btn.dataset.index)));
+    questions.forEach((question, index) => {
+      question.hidden = index !== 0;
+      question.querySelectorAll('li').forEach((option, choice) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = option.textContent;
+        option.replaceChildren(button);
+        button.addEventListener('click', () => {
+          if (question.hidden) return;
+          if (choice === Number(question.dataset.answer)) score++;
+          question.hidden = true;
+          const next = questions[index + 1];
+          if (next) {
+            next.hidden = false;
+            next.querySelector('h2').focus();
+          } else {
+            result.textContent = `Você acertou ${score} de ${questions.length} questões!`;
+            result.focus();
+          }
+        });
       });
-    }
-
-    function selectAnswer(selected) {
-      if (selected === quizData[currentQuestion].answer) {
-        score++;
-      }
-      currentQuestion++;
-      showQuestion();
-    }
-
-    showQuestion();
+    });
   </script>
 </body>
 </html>
