@@ -25,29 +25,62 @@ function prepareFrame() {
   const target = embed(lessons[current].videoId, pending);
   if (frame.src !== target) frame.src = target;
 }
+let wantsPlayback = false;
+let retriedMuted = false;
+let startTimer;
+function resetStart(play) {
+  clearTimeout(startTimer);
+  wantsPlayback = play;
+  retriedMuted = false;
+}
+function retryMuted() {
+  if (!ready || !wantsPlayback) return;
+  if (retriedMuted) {
+    $('status').textContent = 'Para iniciar a aula, pressione Reproduzir no vídeo.';
+    return;
+  }
+  retriedMuted = true;
+  player.mute();
+  player.playVideo();
+  $('status').textContent = 'Iniciando sem som. Use o controle de volume do vídeo para ativá-lo.';
+}
+function checkStart() {
+  clearTimeout(startTimer);
+  if (!wantsPlayback) return;
+  startTimer = setTimeout(() => {
+    const state = player.getPlayerState();
+    if (state === YT.PlayerState.CUED || state === -1 || state === YT.PlayerState.PAUSED) retryMuted();
+  }, 1800);
+}
 function playerReady(event) {
   ready = true;
   const id = lessons[current].videoId;
   const frameURL = new URL($('player').src);
+  resetStart(pending);
   if (frameURL.pathname !== '/embed/' + id) {
     if (pending) event.target.loadVideoById(id);
     else event.target.cueVideoById(id);
-  } else if (pending && frameURL.searchParams.get('autoplay') !== '1') {
+  } else if (pending) {
     event.target.playVideo();
   } else if (!pending && frameURL.searchParams.get('autoplay') === '1') {
     event.target.cueVideoById(id);
   }
+  checkStart();
   pending = false;
 }
 function choose(i, play=true, update=true) {
   if (i < 0 || i >= lessons.length) return;
+  resetStart(play);
   current = i;
   storage.set('branding-last', String(current));
   render();
   $('status').textContent = '';
   if (update) history.pushState(null, '', '#aula-' + (i + 1));
   if (ready) {
-    if (play) player.loadVideoById(lessons[i].videoId);
+    if (play) {
+      player.loadVideoById(lessons[i].videoId);
+      checkStart();
+    }
     else player.cueVideoById(lessons[i].videoId);
   } else {
     pending = play;
@@ -74,4 +107,4 @@ document.querySelectorAll('[data-share]').forEach(button=>button.addEventListene
 
 function fromHash(){const m=location.hash.match(/^#aula-([1-8])$/);return m?Number(m[1])-1:0;}
 document.querySelectorAll('[data-index]').forEach(el=>el.addEventListener('click',ev=>{ev.preventDefault();choose(Number(el.dataset.index));window.scrollTo({top:0,behavior:'smooth'});}));$('prev').onclick=()=>choose(current-1);$('next').onclick=()=>choose(current+1);window.addEventListener('popstate',()=>choose(fromHash(),false,false)); current=fromHash();pending=location.hash==='#aula-'+(current+1);if(pending || storage.get('branding-last')===null) storage.set('branding-last',String(current));prepareFrame();render();
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{events:{onReady:playerReady,onStateChange:ev=>{if(ev.data===YT.PlayerState.ENDED){done.add(current);storage.set('branding-done',JSON.stringify([...done]));progress();if($('autoplay').checked&&current<lessons.length-1)choose(current+1);else $('status').textContent=current===lessons.length-1?'Fim da sequência.':'Aula concluída.';}},onError:ev=>{$('status').textContent=ev.data===153?'O YouTube não recebeu a identificação da página. Abra o site publicado por HTTPS.':'Não foi possível reproduzir este vídeo. Tente novamente ou selecione outra aula.';},onAutoplayBlocked:()=>{$('status').textContent='O navegador bloqueou a reprodução automática. Clique no player para continuar.';}}});};const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>{$('status').textContent='API do YouTube indisponível. Recarregue a página para tentar novamente.';};document.head.append(api);if(location.protocol==='file:')$('status').textContent='Para evitar o erro 153, abra esta página pelo GitHub Pages (HTTPS).';</script></body></html>
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{events:{onReady:playerReady,onStateChange:ev=>{if(ev.data===YT.PlayerState.PLAYING){clearTimeout(startTimer);wantsPlayback=false;$('status').textContent=retriedMuted&&player.isMuted()?'Aula em reprodução sem som. Ative o áudio no controle de volume do vídeo.':'';}if(ev.data===YT.PlayerState.ENDED){done.add(current);storage.set('branding-done',JSON.stringify([...done]));progress();if($('autoplay').checked&&current<lessons.length-1)choose(current+1);else $('status').textContent=current===lessons.length-1?'Fim da sequência.':'Aula concluída.';}},onError:ev=>{resetStart(false);$('status').textContent=ev.data===153?'O YouTube não recebeu a identificação da página. Abra o site publicado por HTTPS.':'Não foi possível reproduzir este vídeo. Tente novamente ou selecione outra aula.';},onAutoplayBlocked:retryMuted}});};const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>{$('status').textContent='API do YouTube indisponível. Recarregue a página para tentar novamente.';};document.head.append(api);if(location.protocol==='file:')$('status').textContent='Para evitar o erro 153, abra esta página pelo GitHub Pages (HTTPS).';</script></body></html>
